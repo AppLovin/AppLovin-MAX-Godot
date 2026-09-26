@@ -79,7 +79,7 @@ void AppLovinMAXGodotPlugin::_bind_methods()
     
     ADD_SIGNAL(MethodInfo(AppLovinMAXSignalBannerOnAdLoaded,
                           PropertyInfo(Variant::STRING, "ad_unit_identifier"),
-                          PropertyInfo(Variant::STRING, "ad_info")));
+                          PropertyInfo(Variant::DICTIONARY, "ad_info")));
     ADD_SIGNAL(MethodInfo(AppLovinMAXSignalBannerOnAdLoadFailed,
                           PropertyInfo(Variant::STRING, "ad_unit_identifier"),
                           PropertyInfo(Variant::DICTIONARY, "error_info")));

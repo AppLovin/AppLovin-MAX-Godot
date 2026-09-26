@@ -775,7 +775,7 @@ static func set_test_device_advertising_identifiers(advertising_identifiers: Arr
 	if _plugin == null:
 		return
 		
-	_plugin.set_test_device_advertising_identifiers()
+	_plugin.set_test_device_advertising_identifiers(advertising_identifiers)
 	
 	
 static func set_exception_handler_enabled(enabled: bool) -> void:

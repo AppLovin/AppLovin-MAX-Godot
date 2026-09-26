@@ -242,7 +242,7 @@ func _on_rewarded_ad_clicked(ad_unit_id: String, ad_info: AppLovinMAX.AdInfo):
 	_log_message("Rewarded ad clicked")
 
 
-func _on_rewarded_ad_received_reward(ad_unit_id: String, ad_info: AppLovinMAX.AdInfo, reward: AppLovinMAX.Reward):
+func _on_rewarded_ad_received_reward(ad_unit_id: String, reward: AppLovinMAX.Reward, ad_info: AppLovinMAX.AdInfo):
 	_log_message("Rewarded ad granted reward")
 	
 	

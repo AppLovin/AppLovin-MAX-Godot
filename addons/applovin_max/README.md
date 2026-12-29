@@ -36,7 +36,7 @@ This section will provide the instructions on how to add the plugin to your Godo
   
   - This is an expected error, as the AppLovinSDK.framework is not included in the plugin by default. The reasoning behind this is to leverage Cocoapods to manage the iOS dependencies such as other ad network SDKs and our mediation adapters for them.
   - We have future plans to help streamline this process.
-4. Once the project has exported, create a Podfile in the same directory as your Xcode project (`.xcodeproj`). We have included an example Podfile in the top level directory of the repo.
+4. Once the project has exported, create a Podfile in the same directory as your Xcode project (`.xcodeproj`). We have included an example Podfile in the `Example-Xcode-Project` directory of the repo.
   - To add other networks and their dependencies, please visit [Preparing Mediated Networks](https://developers.applovin.com/en/godot/preparing-mediated-networks#ios). This tool will automatically generate the Podfile code.
   - Note: Your Xcode project will not run by default as noted before until you run the next step.
 5. Finally, to install our AppLovinSDK and your dependencies, run the following on your command line tool:
@@ -52,7 +52,7 @@ Check out the `Active development considerations` section in Godot's [Exporting 
 This will allow you to make changes to your game code without having to export to Xcode again. You can simply make changes in Godot and run your build in your Xcode project immediately after.
 
 #### Android
-1. Requirement: please read Godot's [Exporting for Android](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html) on how to setup your Godot project for Android.
+1. Requirement: please read Godot's [Exporting for Android](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html) on how to set up your Godot project for Android.
 2. In the Godot editor, click on `Install Android Build Template...` from the Project menu. Click `Install`.
 3. In the Godot editor, open the `Export` window from the `Project` menu. When the `Export` window opens, click `Add..` and select `Android`.
 4. In the `Plugins` category, `App Lovin Max` checkbox must be enabled.
@@ -60,7 +60,7 @@ This will allow you to make changes to your game code without having to export t
   <img width="400" alt="image" src="https://github.com/AppLovin/AppLovin-MAX-Godot/assets/23690238/d8320199-6288-472d-93db-c81912bbddc3">
   
 5. Click on `Export Project...`
-  - Note: if you provided a `Unique Name` under the `Package` category, it does not seem to apply the package name to the Android Studio project (on the other hand, it will for the APK). We will need to replace it manually yourself in the Android Studio project. See [Other considerations](#other-android-considerations).
+  - Note: if you provided a `Unique Name` under the `Package` category, it does not seem to apply the package name to the Android Studio project (on the other hand, it will for the APK). You will need to replace it manually in the Android Studio project. See [Other considerations](#other-android-considerations).
 6. Open the Android Studio project. By default, it will be in `<GODOT_PROJECT>/android/build` folder.
   - Note: Your Android Studio project will not run properly by default.
     1. Godot can fail to export our plugin AAR to the Android Studio project. We will be using Gradle for dependency management. See Step 7 and onwards.
@@ -75,7 +75,7 @@ implementation 'com.applovin:applovin-sdk:+'
 ##### Other Android Considerations
 - `Issue:` *`com.godot.game` package name*
   - Click on `Replace in Files...` under `Find` menu option (cmd+shift+R if you are on macOS).
-  - Search for `com.godot.game` and replace it with your desire package name.
+  - Search for `com.godot.game` and replace it with your desired package name.
   - In your `src` directory, rename the subdirectories from `src`/`com`/`godot`/`game` to your desired package name.
 
 ## License

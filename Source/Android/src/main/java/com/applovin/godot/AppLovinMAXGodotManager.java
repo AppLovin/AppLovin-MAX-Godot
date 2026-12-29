@@ -1742,7 +1742,7 @@ public class AppLovinMAXGodotManager
                                 marginLeft += margin;
                                 marginRight += margin;
 
-                                // The view is now at the center of the screen and so is it's pivot point. Move its center such that when rotated, it snaps into the vertical position we need.
+                                // The view is now at the center of the screen and so is its pivot point. Move its center such that when rotated, it snaps into the vertical position we need.
                                 final int translationRaw = ( windowWidth / 2 ) - ( heightPx / 2 );
                                 final int translationX = containsLeft ? -translationRaw : translationRaw;
                                 adView.setTranslationX( translationX );

@@ -1051,7 +1051,7 @@ static NSString *const DEFAULT_AD_VIEW_POSITION = @"top_left";
         CGFloat minWidth = adFormat.size.width;
         if ( width < minWidth )
         {
-            [self log: @"The provided with: %f is smaller than the minimum required width: %f for ad format: %@. Please set the width higher than the minimum required.", width, minWidth, adFormat];
+            [self log: @"The provided width: %f is smaller than the minimum required width: %f for ad format: %@. Please set the width higher than the minimum required.", width, minWidth, adFormat];
         }
         
         self.adViewWidths[adUnitIdentifier] = @(width);
@@ -1115,7 +1115,7 @@ static NSString *const DEFAULT_AD_VIEW_POSITION = @"top_left";
         {
             [self log: @"%@ does not exist for ad unit identifier %@. Saving local extra parameter to be set when it is created.", adFormat, adUnitIdentifier];
             
-            // The adView has not yet been created. Store the loca extra parameters, so that they can be added once the adview has been created.
+            // The adView has not yet been created. Store the local extra parameters, so that they can be added once the adview has been created.
             NSMutableDictionary<NSString *, id> *localExtraParameters = self.adViewLocalExtraParametersToSetAfterCreate[adUnitIdentifier];
             if ( !localExtraParameters )
             {
@@ -1191,7 +1191,7 @@ static NSString *const DEFAULT_AD_VIEW_POSITION = @"top_left";
         }
         else
         {
-            // Check edge case where ad may be detatched from view controller
+            // Check edge case where ad may be detached from view controller
             if ( !view.window.rootViewController )
             {
                 [self log: @"%@ missing view controller - re-attaching to %@...", adFormat, KEY_WINDOW.rootViewController];
@@ -1565,7 +1565,7 @@ static NSString *const DEFAULT_AD_VIEW_POSITION = @"top_left";
                 adView.transform = CGAffineTransformRotate(CGAffineTransformIdentity, M_PI_2);
                 
                 CGFloat width;
-                // If the publiser has a background color set - set the width to the height of the screen, to span the ad across the screen after it is rotated.
+                // If the publisher has a background color set - set the width to the height of the screen, to span the ad across the screen after it is rotated.
                 if ( self.publisherBannerBackgroundColor )
                 {
                     if ( isWidthPtsOverridden )

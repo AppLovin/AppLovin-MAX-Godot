@@ -255,7 +255,7 @@ public class AppLovinMAXGodotPlugin
     {
         if ( sdk == null )
         {
-            Log.d( "[" + AppLovinMAXGodotPlugin.TAG + "]", "Failed to show mediation debugger - please ensure the AppLovin MAX Godot Plugin has been initialized by calling 'MaxSdk.InitializeSdk();'!" );
+            Log.d( "[" + AppLovinMAXGodotPlugin.TAG + "]", "Failed to show mediation debugger - please ensure the AppLovin MAX Godot Plugin has been initialized by calling 'AppLovinMAX.initialize();'!" );
             return;
         }
 
@@ -267,7 +267,7 @@ public class AppLovinMAXGodotPlugin
     {
         if ( sdk == null )
         {
-            Log.d( "[" + AppLovinMAXGodotPlugin.TAG + "]", "Failed to show mediation debugger - please ensure the AppLovin MAX Godot Plugin has been initialized by calling 'MaxSdk.InitializeSdk();'!" );
+            Log.d( "[" + AppLovinMAXGodotPlugin.TAG + "]", "Failed to show creative debugger - please ensure the AppLovin MAX Godot Plugin has been initialized by calling 'AppLovinMAX.initialize();'!" );
             return;
         }
 

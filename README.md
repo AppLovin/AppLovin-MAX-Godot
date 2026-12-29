@@ -36,7 +36,7 @@ This section will provide the instructions on how to add the plugin to your Godo
   
   - This is an expected error, as the AppLovinSDK.framework is not included in the plugin by default. The reasoning behind this is to leverage Cocoapods to manage the iOS dependencies such as other ad network SDKs and our mediation adapters for them.
   - We have future plans to help streamline this process.
-4. Once the project has exported, create a Podfile in the same directory as your Xcode project (`.xcodeproj`). We have included an example Podfile in the `Example-Xcode-Project` directory of the repo. Note: do not use the Podfile at the top-level directory as it is setup to build and use the plugin source files.
+4. Once the project has exported, create a Podfile in the same directory as your Xcode project (`.xcodeproj`). We have included an example Podfile in the `Example-Xcode-Project` directory of the repo. Note: do not use the Podfile at the top-level directory as it is set up to build and use the plugin source files.
   - To add other networks and their dependencies, please visit [Preparing Mediated Networks](https://developers.applovin.com/en/godot/preparing-mediated-networks#ios). This tool will automatically generate the Podfile code.
   - Note: Your Xcode project will not run by default as noted before until you run the next step.
 5. Finally, to install our AppLovinSDK and your dependencies, run the following on your command line tool:
@@ -51,9 +51,9 @@ Check out the `Active development considerations` section in Godot's [Exporting 
 
 This will allow you to make changes to your game code without having to export to Xcode again. You can simply make changes in Godot and run your build in your Xcode project immediately after.
 
-- Note: The Godot iOS engine/framework uses different functions signatures depending on the target mode between release/debug. There may be incompatibility issues if the AppLovinMAXGodotPlugin.xcframework and exported Xcode project have mismatched release/debug versions. By default, Godot can differentiate between the AppLovinMAXGodotPlugin.release.xcframework and AppLovinMAXGodotPlugin.debug.xcframework when exporting to Xcode (target mode is controlled by the `Export with Debug` option).
+- Note: The Godot iOS engine/framework uses different function signatures depending on the target mode between release/debug. There may be incompatibility issues if the AppLovinMAXGodotPlugin.xcframework and exported Xcode project have mismatched release/debug versions. By default, Godot can differentiate between the AppLovinMAXGodotPlugin.release.xcframework and AppLovinMAXGodotPlugin.debug.xcframework when exporting to Xcode (target mode is controlled by the `Export with Debug` option).
 #### Android
-1. Requirement: please read Godot's [Exporting for Android](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html) on how to setup your Godot project for Android.
+1. Requirement: please read Godot's [Exporting for Android](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html) on how to set up your Godot project for Android.
 2. In the Godot editor, click on `Install Android Build Template...` from the Project menu. Click `Install`.
 3. In the Godot editor, open the `Export` window from the `Project` menu. When the `Export` window opens, click `Add..` and select `Android`.
 4. In the `Plugins` category, `App Lovin Max` checkbox must be enabled.
@@ -89,7 +89,7 @@ Files/Folders:
 - **addons/applovin_max/**, contains the official AppLovin-MAX-Godot plugin gdscripts.
 - **addons/applovin_max/Example**, contains the Example project's main scene (`main.tscn`) and source code (`main.gd`)
 - **export_presets.cfg**, Export Configuration file. Used for exporting to Xcode/Android Studio.
-  - For Xcode, the export path is already defined to 'Example-Xcode-Project/`.
+  - For Xcode, the export path is already defined to `Example-Xcode-Project/`.
   - For Android, you must first install the Android Studio Build Template under the Project options which will create the Android Studio project in `android/build`. Godot does not directly export to Android Studio; the export action essentially updates the build template project.
 - **android/build/**, as noted above, this is the Android Studio project for the Godot Example project. You must first install the Android Studio Build Template under the Project options to generate the project.
 - **Example-Xcode-Project/**, export in the Godot IDE to generate the Xcode Project for the Godot Example project.
@@ -103,15 +103,15 @@ The root-level and `Source/iOS` of this repo contains the Xcode workspace needed
 - **Example-Xcode-Project**, by default, this will use the official iOS plugin, but the dependency can be updated to use the local `AppLovin-MAX-Godot-Plugin.xcodeproj` version. 
 
 ### Android Plugin
-The `Source/Android` of this repo contains Android Studio project needed to build and develop the Android `AppLovin-MAX-Godot-Plugin`.
-- **Source/Android**, the Android Studio project contains the plugins source files and its `build.gradle` references the necessary dependencies on the `godot-lib.aar` and AppLovinSDK `aar`. Note: as of Godot 4.3, the latest Java supported is Java 17.
+The `Source/Android` of this repo contains the Android Studio project needed to build and develop the Android `AppLovin-MAX-Godot-Plugin`.
+- **Source/Android**, the Android Studio project contains the plugin's source files and its `build.gradle` references the necessary dependencies on the `godot-lib.aar` and AppLovinSDK `aar`. Note: as of Godot 4.3, the latest Java supported is Java 17.
 
 ## godot_plugin.py
-This scripts standardizes the build and development process of the iOS and Android plugins. Please use Python 3.x to run the script.
+This script standardizes the build and development process of the iOS and Android plugins. Please use Python 3.x to run the script.
 
 ### Commands
 #### `python3 godot_plugin.py prepare_plugin_environment <GODOT_VERSION>`
-Prepares the working space for iOS and Android development. Steps 2/4/5 prepares iOS; Step 3 prepares Android.
+Prepares the working space for iOS and Android development. Steps 2/4/5 prepare iOS; Step 3 prepares Android.
 
 This command does the following:
 1. Cleans the working space and removes artifacts generated by previous builds or downloads.
